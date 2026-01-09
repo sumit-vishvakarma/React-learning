@@ -10,6 +10,11 @@ export default function TextForm(props) {
 		setText(event.target.value)
 	}
 
+	const handleRevClick = () => {
+		let newtext = text.split('').reverse().join('');
+		setText(newtext)
+	}
+
 	const [text, setText] = useState('Enter text here');
   return (
 		<>
@@ -18,7 +23,8 @@ export default function TextForm(props) {
         <div className="mb-3">
         <textarea className="form-control" value = {text} onChange={onChangeText} id="myBox" rows="8"></textarea>
         </div>
-				<button className="btn btn-primary" onClick={handleUpClick}>Convert to Uppercase</button>
+				<button className="btn btn-primary mx-1" onClick={handleUpClick}>Convert to Uppercase</button>
+				<button className="btn btn-secondary mx-1" onClick={handleRevClick}>Make Reverse</button>
     </div>
 		<div className="container my-2">
       <h2>Your Text Summary</h2>
