@@ -33,3 +33,9 @@ NavBar.propTypes = {
   title: PropTypes.string.isRequired,
   abouttext: PropTypes.string.isRequired
 };
+
+//  default paramter as simple
+// NavBar.defaultProps = {
+//   title: 'example',
+//   abouttext: 'example about use'
+// };
