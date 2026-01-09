@@ -1,12 +1,15 @@
-import React from 'react'
+import React, {useState} from 'react'
 
-export default function TextForm() {
+export default function TextForm(props) {
+	
+	const [text, setText] = useState('Enter text here');
   return (
     <div>
+       <h2>{props.heading}</h2>
         <div className="mb-3">
-        <label for="myBox" className="form-label">Textarea</label>
-        <textarea className="form-control" id="myBox" rows="3"></textarea>
+        <textarea className="form-control" id="myBox" rows="8"></textarea>
         </div>
+				<button className="btn btn-primary">Convert to Uppercase</button>
     </div>
   )
 }
