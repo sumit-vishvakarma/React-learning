@@ -30,6 +30,6 @@ export default function NavBar(props) {
 }
 
 NavBar.propTypes = {
-  title: PropTypes.string,
-  abouttext: PropTypes.string
+  title: PropTypes.string.isRequired,
+  abouttext: PropTypes.string.isRequired
 };
