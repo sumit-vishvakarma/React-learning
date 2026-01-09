@@ -12,6 +12,7 @@ export default function TextForm(props) {
 
 	const [text, setText] = useState('Enter text here');
   return (
+		<>
     <div>
        <h2>{props.heading}</h2>
         <div className="mb-3">
@@ -19,6 +20,11 @@ export default function TextForm(props) {
         </div>
 				<button className="btn btn-primary" onClick={handleUpClick}>Convert to Uppercase</button>
     </div>
+		<div className="container my-2">
+      <h2>Your Text Summary</h2>
+			<p>{text.split(" ").length} number of word {text.length} character</p>
+		</div>
+		</>
   )
 }
 
