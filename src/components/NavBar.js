@@ -1,4 +1,6 @@
 import React from 'react'
+import PropTypes from 'prop-types'
+
 
 export default function NavBar(props) {
   return (
@@ -14,7 +16,7 @@ export default function NavBar(props) {
                 <a className="nav-link active" aria-current="page" href="/">Home</a>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="#">About</a>
+                <a className="nav-link" href="#">{props.abouttext}</a>
               </li>
             </ul>
             <form className="d-flex" role="search">
@@ -26,3 +28,8 @@ export default function NavBar(props) {
       </nav>
   )
 }
+
+NavBar.propTypes = {
+  title: PropTypes.string,
+  abouttext: PropTypes.string
+};
