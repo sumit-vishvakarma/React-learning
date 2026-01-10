@@ -10,9 +10,11 @@ function App() {
   const toggleMode = () => {
    if(mode === "light"){
     setmode('dark');
+    document.body.style.background = 'grey';
    }
    else{
     setmode('light');
+    document.body.style.background = 'white';
    }
   }
 
@@ -20,7 +22,7 @@ function App() {
     <>
       <NavBar title = "TextUtils3" abouttext = "About React Course" mode ={mode} toggleMode = {toggleMode}/>
       <div className="container my-3">
-       <TextForm heading = "Enter your text"/>
+       <TextForm heading = "Enter your text" mode={mode}/>
       </div>
       <About/>
     </>
