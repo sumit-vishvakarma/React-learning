@@ -5,6 +5,7 @@ export default function TextForm(props) {
 	const handleUpClick = () => {
 		let newtext = text.toUpperCase();
 		setText(newtext)
+		props.showAlert('Converted to uppercase', 'success');
 	}
 	const onChangeText = (event)=>{
 		setText(event.target.value)
