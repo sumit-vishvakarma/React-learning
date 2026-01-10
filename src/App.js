@@ -1,3 +1,4 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useState } from 'react';
 import './App.css';
 import About from './components/About';
@@ -33,14 +34,16 @@ function App() {
   }
 
   return (
-    <>
+    <Router>
       <NavBar title = "TextUtils3" abouttext = "About React Course" mode ={mode} toggleMode = {toggleMode}/>
       <Alert alert = {alert}/>
       <div className="container my-3">
-       <TextForm heading = "Enter your text" mode={mode} showAlert={showAlert}/>
+        <Routes>
+          <Route path="/about" element={<About />} />
+          <Route path="/" element = {<TextForm heading = "Enter your text" mode={mode} showAlert={showAlert}/>} />
+        </Routes>
       </div>
-      <About/>
-    </>
+    </Router>
   );
 }
 
