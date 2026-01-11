@@ -20,17 +20,19 @@ function App() {
    },2000) 
   }
 
-  const toggleMode = () => {
-   if(mode === "light"){
-    setmode('dark');
-    document.body.style.background = 'grey';
-    showAlert('Dark Mode is Enabled','success')
-   }
-   else{
-    setmode('light');
-    document.body.style.background = 'white';
-    showAlert('Light Mode is Enabled','success')
-   }
+  const removeBodyClass = () => {
+    document.body.classList.remove('bg-light');
+    document.body.classList.remove('bg-dark');
+    document.body.classList.remove('bg-success');
+    document.body.classList.remove('bg-warning');
+    document.body.classList.remove('bg-danger');
+  }
+
+  const toggleMode = (cls,colortype) => {
+    removeBodyClass();
+    document.body.classList.add('bg-' + cls)
+    setmode(colortype);
+    showAlert(`${colortype.charAt(0).toUpperCase() + colortype.slice(1)} mode is enabled`, 'success');
   }
 
   return (
